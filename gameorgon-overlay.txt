@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEORGON Animated OBS Overlay</title>
+
+<script>
+/* ==================================
+   GAMEORGON - EASY CUSTOMIZATION
+   ================================== */
+
+const CONFIG = {
+    channelName: "GAMEORGON",
+
+    colors: {
+        brightGreen: "#00E83B",
+        dragonGreen: "#12A83A",
+        forestGreen: "#005719",
+        deepGreen: "#003512",
+        orange: "#FF704F",
+        bronze: "#A77A4D",
+        white: "#FFFFFF"
+    },
+
+    animationDuration: 9,
+    holdDuration: 5.4,
+    fontSize: 76,
+    positionBottom: 135,
+    loop: true
+};
+</script>
+
+<style>
+:root {
+    --bright: #00E83B;
+    --green: #12A83A;
+    --forest: #005719;
+    --deep: #003512;
+    --orange: #FF704F;
+    --bronze: #A77A4D;
+    --white: #FFFFFF;
+    --duration: 9s;
+    --bottom: 135px;
+    --font-size: 76px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    transform-origin: top left;
+}
+
+/* Main animated lower third */
+
+.banner {
+    position: absolute;
+    bottom: var(--bottom);
+    left: 50%;
+    width: 820px;
+    height: 145px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform: translateX(140%) scale(.92);
+    opacity: 0;
+
+    animation: bannerAnimation var(--duration) ease-in-out infinite;
+}
+
+/* Green gradient background */
+
+.banner-bg {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        rgba(0,53,18,.94),
+        rgba(0,87,25,.92),
+        rgba(18,168,58,.92),
+        rgba(0,53,18,.94)
+    );
+
+    border: 3px solid var(--bright);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 12px var(--bright),
+        0 0 30px rgba(0,232,59,.55),
+        inset 0 0 22px rgba(0,232,59,.25);
+}
+
+/* Decorative upper line */
+
+.top-line {
+    position: absolute;
+    top: -7px;
+    left: 55px;
+    right: 55px;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--orange),
+        var(--bright),
+        var(--orange),
+        transparent
+    );
+
+    border-radius: 10px;
+    box-shadow: 0 0 12px var(--orange);
+}
+
+/* Left dragon-inspired accent */
+
+.dragon-mark {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 82px;
+    height: 82px;
+
+    border: 3px solid var(--bright);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--bright);
+    font-size: 42px;
+    font-weight: 900;
+
+    text-shadow: 0 0 12px var(--bright);
+    box-shadow: 0 0 15px rgba(0,232,59,.5);
+}
+
+/* Channel name */
+
+.channel-name {
+    position: relative;
+    z-index: 2;
+
+    color: var(--white);
+    font-size: var(--font-size);
+    font-weight: 900;
+    letter-spacing: 7px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px var(--bright),
+        0 0 12px var(--bright),
+        0 0 25px rgba(0,232,59,.8);
+
+    margin-left: 85px;
+}
+
+/* Orange side accent */
+
+.side-accent {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 8px;
+    height: 65px;
+
+    background: var(--orange);
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 10px var(--orange),
+        0 0 20px var(--orange);
+}
+
+/* Bottom decorative line */
+
+.bottom-line {
+    position: absolute;
+    bottom: 12px;
+    left: 100px;
+    right: 75px;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--bright),
+        var(--orange),
+        transparent
+    );
+
+    opacity: .9;
+}
+
+/* Small glowing particles */
+
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bright);
+    box-shadow: 0 0 12px var(--bright);
+
+    animation: particleGlow 1.5s ease-in-out infinite alternate;
+}
+
+.p1 {
+    top: 18px;
+    left: 160px;
+}
+
+.p2 {
+    bottom: 20px;
+    right: 125px;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+}
+
+.p3 {
+    top: 25px;
+    right: 100px;
+    width: 5px;
+    height: 5px;
+}
+
+/* Main slide animation */
+
+@keyframes bannerAnimation {
+
+    0% {
+        transform: translateX(140%) scale(.92);
+        opacity: 0;
+    }
+
+    10% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    15% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    72% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    86% {
+        transform: translateX(-160%) scale(.92);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(-160%) scale(.92);
+        opacity: 0;
+    }
+}
+
+@keyframes particleGlow {
+    from {
+        opacity: .4;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Disable looping if requested */
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div class="banner">
+
+        <div class="banner-bg"></div>
+
+        <div class="top-line"></div>
+
+        <div class="dragon-mark">G</div>
+
+        <div class="channel-name" id="channelName">
+            GAMEORGON
+        </div>
+
+        <div class="side-accent"></div>
+
+        <div class="bottom-line"></div>
+
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+
+    </div>
+
+</div>
+
+<script>
+/* ==================================
+   APPLY CUSTOM CONFIGURATION
+   ================================== */
+
+const root = document.documentElement;
+
+root.style.setProperty('--bright', CONFIG.colors.brightGreen);
+root.style.setProperty('--green', CONFIG.colors.dragonGreen);
+root.style.setProperty('--forest', CONFIG.colors.forestGreen);
+root.style.setProperty('--deep', CONFIG.colors.deepGreen);
+root.style.setProperty('--orange', CONFIG.colors.orange);
+root.style.setProperty('--bronze', CONFIG.colors.bronze);
+root.style.setProperty('--white', CONFIG.colors.white);
+
+root.style.setProperty(
+    '--duration',
+    CONFIG.animationDuration + 's'
+);
+
+root.style.setProperty(
+    '--bottom',
+    CONFIG.positionBottom + 'px'
+);
+
+root.style.setProperty(
+    '--font-size',
+    CONFIG.fontSize + 'px'
+);
+
+document.getElementById('channelName').textContent =
+    CONFIG.channelName;
+
+/* Animation loop setting */
+
+if (!CONFIG.loop) {
+    document.querySelector('.banner').style.animationIterationCount = '1';
+}
+
+/* Scale overlay to browser dimensions */
+
+function resizeOverlay() {
+    const overlay = document.querySelector('.overlay');
+
+    const scale = Math.min(
+        window.innerWidth / 1920,
+        window.innerHeight / 1080
+    );
+
+    overlay.style.transform =
+        `scale(${scale})`;
+
+    overlay.style.left =
+        ((window.innerWidth - 1920 * scale) / 2) + 'px';
+
+    overlay.style.top =
+        ((window.innerHeight - 1080 * scale) / 2) + 'px';
+}
+
+window.addEventListener('resize', resizeOverlay);
+resizeOverlay();
+
+</script>
+
+</body>
+</html>
